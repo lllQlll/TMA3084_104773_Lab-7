@@ -62,7 +62,7 @@ class _SignupPageState extends State<SignupPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text("Login", style: TextStyle(color: Colors.white)),
+        title: Text("Signup", style: TextStyle(color: Colors.white)),
         backgroundColor: Colors.orangeAccent,
         centerTitle: true,
       ),

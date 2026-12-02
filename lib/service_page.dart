@@ -139,7 +139,7 @@ class _ServicePageState extends State<ServicePage> {
                 ),
                 IconButton(
                   icon: const Icon(Icons.delete, color: Colors.red),
-                  onPressed: () => _deleteService(id),
+                  onPressed: () => _deleteService(id, title),
                 ),
               ],
             ),
@@ -177,6 +177,7 @@ class _ServicePageState extends State<ServicePage> {
             ),
             const SizedBox(height: 10),
             DropdownButtonFormField<String>(
+              value: selectedIconName,
               decoration: const InputDecoration(labelText: "Select Icon"),
               items: iconOptions.keys
                   .map(
@@ -226,7 +227,30 @@ class _ServicePageState extends State<ServicePage> {
     );
   }
 
-  void _deleteService(String id) async {
-    await serviceRef.child(id).remove();
+  void _deleteService(String id, String title) async {
+    final bool? shouldDelete = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text("Confirm Delete"),
+        content: Text('Are you sure you want to delete "$title"?'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: const Text("Cancel"),
+          ),
+          ElevatedButton(
+            style: ElevatedButton.styleFrom(
+              backgroundColor: Colors.red,
+              foregroundColor: Colors.white
+            ),
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: const Text("Delete")
+          )
+        ],
+      )
+    );
+    if (shouldDelete == true) {
+      await serviceRef.child(id).remove();
+    }
   }
 }
